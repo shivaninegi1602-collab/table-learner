@@ -1,0 +1,85 @@
+:root {
+  --bg: #fff9f2;
+  --bg-warm: #fff3df;
+  --surface: #ffffff;
+  --surface-alt: #fff8ef;
+  --text: #3d2c29;
+  --text-muted: #6f5f5b;
+  --heading: #2a1f1d;
+  --primary: #ff7a59;
+  --primary-dark: #e86545;
+  --primary-soft: #ffe8e1;
+  --accent: #4ecdc4;
+  --accent-soft: #e6f9f7;
+  --yellow: #ffd166;
+  --yellow-soft: #fff6d6;
+  --green: #5cb87a;
+  --green-soft: #eaf7ef;
+  --red: #ef6a6a;
+  --red-soft: #fdeaea;
+  --border: #f0e0d6;
+  --shadow: 0 8px 24px rgba(90, 50, 30, 0.08);
+  --radius: 18px;
+  --radius-sm: 10px;
+  --sans: 'Trebuchet MS', 'Segoe UI', 'Nunito', system-ui, -apple-system, sans-serif;
+
+  font-family: var(--sans);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 12%, #ffe6a6 0, transparent 28%),
+    radial-gradient(circle at 92% 8%, #ffcdd8 0, transparent 26%),
+    radial-gradient(circle at 85% 85%, #c8f0e8 0, transparent 28%),
+    radial-gradient(circle at 15% 85%, #d7e9ff 0, transparent 28%),
+    linear-gradient(180deg, #fffaf3 0%, #fff6ef 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+img,
+svg {
+  display: block;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
