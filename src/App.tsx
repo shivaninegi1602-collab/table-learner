@@ -1,5 +1,7 @@
-﻿import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import './App.css'
+import { Doodle } from './Doodle'
+import { ChartScreen } from './ChartScreen'
 
 type Screen = 'home' | 'learn' | 'recite' | 'practice' | 'quiz' | 'result' | 'chart' | 'game'
 type Lang = 'en' | 'hi' | 'hinglish'
@@ -76,7 +78,6 @@ const UI = {
   },
 } as const
 
-const GROUP_EMOJIS = ['🍎', '⭐', '🌸', '🐟', '🎈', '🍪', '🦋', '🚗', '🐢', '🌼']
 
 function rand(min: number, max: number) { return Math.floor(Math.random() * (max - min + 1)) + min }
 function shuffle<T>(arr: T[]): T[] {
@@ -799,7 +800,7 @@ export default function App() {
   const quizResult = resultMessage(quizScore, quizTotal)
 
   const activeTable = selectedTable === 0 ? 2 : selectedTable
-  const learnEmoji = GROUP_EMOJIS[(activeTable - 1) % GROUP_EMOJIS.length]
+  const learnDoodle = activeTable
 
   return (
     <div className="app">
@@ -841,11 +842,15 @@ export default function App() {
               </div>
               <div className="table-grid">
                 {TABLES.map((n, i) => (
-                  <button key={n} className={`table-btn color-${TABLE_COLORS[i]} ${selectedTable === n ? 'selected' : ''}`} onClick={() => setSelectedTable(n)} aria-pressed={selectedTable === n}>
+                  <button key={n} className={`table-btn doodle-table color-${TABLE_COLORS[i]} ${selectedTable === n ? 'selected' : ''}`} onClick={() => setSelectedTable(n)} aria-pressed={selectedTable === n} aria-label={`Table ${n}`}>
+                    <span className="table-doodle"><Doodle kind={n} size={52} /></span>
                     <span className="table-btn-num">{n}</span>
                   </button>
                 ))}
-                <button className={`table-btn mixed color-mix ${selectedTable === 0 ? 'selected' : ''}`} onClick={() => setSelectedTable(0)} aria-pressed={selectedTable === 0}>Mixed</button>
+                <button className={`table-btn doodle-table mixed color-mix ${selectedTable === 0 ? 'selected' : ''}`} onClick={() => setSelectedTable(0)} aria-pressed={selectedTable === 0} aria-label="Mixed tables">
+                  <span className="table-doodle"><Doodle kind="star" size={42} /></span>
+                  <span className="table-btn-num">Mix</span>
+                </button>
               </div>
               <p className="selection-note">Selected: <strong>{selectedTable === 0 ? 'Mixed (2 to 10)' : `${selectedTable} times table`}</strong></p>
             </section>
@@ -920,7 +925,9 @@ export default function App() {
               <div className="visual-groups" aria-label="Visual groups">
                 {Array.from({ length: learnStep }, (_, i) => (
                   <div className="visual-group" key={i}>
-                    <span className="visual-group-items">{Array.from({ length: activeTable }, () => learnEmoji).join(' ')}</span>
+                    <span className="visual-group-items">
+                      {Array.from({ length: activeTable }, (_, item) => <Doodle key={item} kind={learnDoodle} size={30} />)}
+                    </span>
                     <span className="visual-group-label">{activeTable}</span>
                   </div>
                 ))}
@@ -1148,34 +1155,12 @@ export default function App() {
         )}
 
         {screen === 'chart' && (
-          <div className="chart-screen">
-            <div className="chart-header">
-              <div>
-                <p className="eyebrow">Table chart</p>
-                <h2>{chartTable} times table</h2>
-              </div>
-              <button className="primary-btn" onClick={() => startLearn(chartTable)}>Learn this table →</button>
-            </div>
-            <div className="chart-picker">
-              {TABLES.map((n, i) => (
-                <button key={n} className={`chart-pick color-${TABLE_COLORS[i]} ${chartTable === n ? 'selected' : ''}`} onClick={() => setChartTable(n)}>{n}</button>
-              ))}
-            </div>
-            <div className="chart-card">
-              <ul className="chart-list">
-                {Array.from({ length: 10 }, (_, i) => i + 1).map((b) => (
-                  <li key={b} className="chart-row">
-                    <span className="chart-a">{chartTable}</span>
-                    <span className="chart-op">×</span>
-                    <span className="chart-b">{b}</span>
-                    <span className="chart-eq">=</span>
-                    <span className="chart-ans">{chartTable * b}</span>
-                    <span className="chart-say">{speakPhrase(chartTable, b, 'en')}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <ChartScreen
+            chartTable={chartTable}
+            onSelect={setChartTable}
+            onLearn={startLearn}
+            phrase={speakPhrase}
+          />
         )}
 
         {screen === 'game' && gQ && (
